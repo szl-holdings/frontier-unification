@@ -19,6 +19,12 @@ fn erfc_tail(x: f64) -> f64 {
     2.0 * half_step * integral / (9.0 * PI.sqrt())
 }
 
+// The three flags describe whether each index is nonzero in the positive octant.
+fn octant_weight(h: bool, k: bool, m: bool) -> i32 {
+    let axes = i32::from(h) + i32::from(k) + i32::from(m);
+    1 << axes
+}
+
 // Octant symmetry accounts for both signs of every nonzero coordinate.
 fn shell_sum(shells: i32, term: impl Fn(f64) -> f64) -> f64 {
     let mut sum = 0.0;
@@ -27,8 +33,8 @@ fn shell_sum(shells: i32, term: impl Fn(f64) -> f64) -> f64 {
             for m in 0..=shells {
                 let norm_squared = h * h + k * k + m * m;
                 if norm_squared > 0 {
-                    let axes = i32::from(h != 0) + i32::from(k != 0) + i32::from(m != 0);
-                    sum += f64::from(1 << axes) * term(f64::from(norm_squared));
+                    let copies = octant_weight(h != 0, k != 0, m != 0);
+                    sum += f64::from(copies) * term(f64::from(norm_squared));
                 }
             }
         }
@@ -108,6 +114,23 @@ mod tests {
         for split in [1., 1.5, 2.5, 3.] {
             let varied = lattice_with_split(1., 1., 12., 6., split).unwrap();
             assert!((varied - reference).abs() < 2e-12);
+        }
+    }
+
+    #[test]
+    fn trace_octant_weights() {
+        for h in [false, true] {
+            for k in [false, true] {
+                for m in [false, true] {
+                    let weight = octant_weight(h, k, m);
+                    let product: i32 = [h, k, m]
+                        .map(|nonzero| if nonzero { 2 } else { 1 })
+                        .iter()
+                        .product();
+                    assert_eq!(weight, product);
+                    println!("SZL-OCTANT {h} {k} {m} {weight}");
+                }
+            }
         }
     }
 

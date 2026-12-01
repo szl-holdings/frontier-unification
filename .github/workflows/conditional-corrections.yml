@@ -29,3 +29,5 @@ jobs:
         run: |
           lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Tactic.Ring
           lake build --wfail
+      - name: Run the exhaustive Rust octant check and its negative control
+        run: python3 python/check_octants.py
