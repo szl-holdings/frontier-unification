@@ -14,14 +14,26 @@ Verified materials science: CoFFEE defect physics + Rust verified numerics + Lea
 
 ## Doctrine
 Every claim a published, readback-verified receipt. LICENSE audits before absorbing external code. Merge-if-green only.
-## Run the reference checks
+## Reproduce the current results
 
-| Component | Command |
+Run these commands from the repository root with Python 3.10 or later, Cargo and the Lean toolchain pinned in `lean/lean-toolchain`. Building the Lean package for the first time requires its pinned dependencies.
+
+| Check | Command |
 | --- | --- |
-| Python reference tests | `python -m unittest discover -s python -v` |
-| Rust kernel tests | `cargo test --manifest-path rust/Cargo.toml --offline` |
-| Reproduce the diamond model table | `python python/diamond.py` |
-| Build the Ewald example | `cargo build --manifest-path rust/Cargo.toml --example gaussian_lattice --offline` |
-| Compare both implementations | `python python/check_rust.py rust/target/debug/examples/gaussian_lattice` |
+| Run the Python suite | `python -m unittest discover -s python -v` |
+| Run the Rust suite | `cargo test --manifest-path rust/Cargo.toml --offline` |
+| Recompute three periodic diamond model energies | `python python/diamond.py` |
+| Build the Rust lattice-energy example | `cargo build --manifest-path rust/Cargo.toml --example gaussian_lattice --offline` |
+| Compare Rust Ewald and Python Fourier results after the build | `python python/check_rust.py rust/target/debug/examples/gaussian_lattice` |
+| Fit the published diamond model energies and reconstruct the 4×4×4 correction | `python python/diamond_postprocess.py` |
+| Check the six conditional Lean identities | `cd lean && lake build --wfail` (run in a separate shell) |
+| Check all eight compiled Rust octant weights in Lean, including a wrong-weight control | `python python/check_octants.py` |
+| Verify a local evidence bundle against its manifest | `python python/verify_bundle.py BUNDLE_DIRECTORY` |
 
-The cubic bulk Gaussian model reproduces the three published CoFFEE diamond periodic model energies to their tabulated precision. The independent Rust Ewald implementation evaluates the isolated-minus-periodic lattice term. The [model assumptions, reference values and reproduction scope](docs/diamond.md) specify which results can be compared. The [CI workflow](.github/workflows/reference-kernels.yml) runs both test suites and the numerical comparison. DFT potential alignment, total defect formation energy and a Lean proof remain open.
+The cubic Gaussian model reproduces the three published diamond periodic energies at their tabulated precision. An independent Rust Ewald sum checks the isolated-minus-periodic lattice term against the Python reciprocal-space calculation. The model documentation records the units, convergence checks and matching criteria. [Cubic model and references](docs/diamond.md)
+
+Using the authors’ published potential samples and their negligible charged-alignment convention, the postprocessor gives **1.069015396 eV**, which rounds to the published **1.07 eV** correction. To verify all five complete profile files before extracting samples, run `python python/diamond_postprocess.py --source-dir DIAMOND_DIRECTORY` with the upstream directory layout. A fresh density-functional calculation of the defect and its potentials, and an independent assessment of spatial sensitivity, remain open. [Postprocessing inputs and results](docs/diamond-postprocessing.md)
+
+Six Lean theorems check identities for the FNV and Kumagai–Oba correction formulas under their stated hypotheses in exact real arithmetic. A separate finite check compares the eight observed outputs of the compiled Rust octant helper to the Lean product rule. Source-level Charon/Aeneas translation and bounds on floating-point error for the full Ewald sum remain open. [Conditional theorems](lean/README.md) · [Compiled octant check](docs/cubic-octants.md)
+
+The evidence verifier checks file membership, byte counts and SHA-256 values in a private snapshot against the supplied manifest. Its documentation specifies the manifest format and exit codes. [Bundle verification](docs/replay-bundles.md) · [Reference CI](.github/workflows/reference-kernels.yml) · [Lean and octant CI](.github/workflows/conditional-corrections.yml)
