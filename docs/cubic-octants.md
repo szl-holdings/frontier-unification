@@ -6,4 +6,4 @@ Run `python python/check_octants.py` with Cargo and the project's pinned Lean av
 
 The checker then changes the weight for three nonzero axes from eight to seven and requires Lean to reject the theorem. The proof of the positive table uses no axioms. The all-zero triple exercises the weighting function's input domain even though the upstream shell loop omits the origin.
 
-The evidence links the compiled Rust behavior to a finite mathematical specification on this target. A source-level translation with Charon and Aeneas, floating-point rounding, exponential and error-function approximations, and the full lattice sum remain separate obligations.
+The evidence links the compiled Rust behavior to a finite mathematical specification on this target. A separate [Charon and Aeneas source-level proof](aeneas-octants.md) checks the translated signed 32-bit helper. Floating-point rounding, exponential and error-function approximations, and the full lattice sum remain separate obligations.
