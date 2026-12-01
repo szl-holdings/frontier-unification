@@ -14,3 +14,11 @@ Verified materials science: CoFFEE defect physics + Rust verified numerics + Lea
 
 ## Doctrine
 Every claim a published, readback-verified receipt. LICENSE audits before absorbing external code. Merge-if-green only.
+## Run the reference checks
+
+| Component | Command | Scope |
+| --- | --- | --- |
+| Python | `python -m unittest discover -s python -v` | Sign, scale, zero coefficient, and invalid physical constants in the schematic correction |
+| Rust | `cargo test --manifest-path rust/Cargo.toml --offline` | Three-dimensional pair distances, signed energies, pair counting, and invalid inputs in the bare pairwise sum |
+
+The [workflow runs](https://github.com/szl-holdings/frontier-unification/actions/workflows/reference-kernels.yml) record these two checks. Periodic Ewald summation, Lean proofs, and reproduction of a published CoFFEE result are open milestones.
