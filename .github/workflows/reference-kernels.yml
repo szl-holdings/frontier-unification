@@ -13,7 +13,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Test Python schematic correction
+      - name: Test Python reference models
         run: python3 -m unittest discover -s python -v
-      - name: Test Rust pairwise kernel
+      - name: Test Rust electrostatic kernels
         run: cargo test --manifest-path rust/Cargo.toml --offline
+      - name: Compare cubic Ewald and Fourier corrections
+        run: |
+          cargo build --offline --manifest-path rust/Cargo.toml --example gaussian_lattice
+          python3 python/check_rust.py rust/target/debug/examples/gaussian_lattice
