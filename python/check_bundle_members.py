@@ -18,8 +18,9 @@ def member(path, content):
 
 
 def measure(directory):
-    paths = sorted(p for p in directory.rglob("*") if p.is_file() and p != directory / "manifest.json")
-    return [member(path.relative_to(directory).as_posix(), path.read_bytes()) for path in paths]
+    rows = [member(path.relative_to(directory).as_posix(), path.read_bytes())
+            for path in directory.rglob("*") if path.is_file() and path != directory / "manifest.json"]
+    return sorted(rows, key=lambda row: row["path"])
 
 
 def check_case(name, directory, expected_members, target, expected_status, expected_error):
