@@ -1,0 +1,31 @@
+name: Conditional correction proofs
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+      - name: Check the conditional correction proofs
+        working-directory: lean
+        run: |
+          lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring
+          lake build --wfail
