@@ -1,0 +1,19 @@
+{
+  "name": "szl-master/v16-all-in-one",
+  "seed": "frontier-unification",
+  "read_ledger": "knowledge://ouroboros-program/program-state.md",
+  "hf_recipe": {
+    "endpoint": "https://huggingface.co/api/datasets/SZLHOLDINGS/wave-logs/commit/main",
+    "body": "NDJSON header+files, encoding utf-8",
+    "verify": "commitOid + readback sha256",
+    "scripts": "weblane_dt50/51/52/53/55/58_publish.py on device"
+  },
+  "kimi": "ollama run kimi-estate-ops, no extra flags, tail-parse output",
+  "guardrails": [
+    "merge-if-green",
+    "no manufactured green",
+    "append-only receipts",
+    "LICENSE audits before absorption",
+    "private stays private"
+  ]
+}
