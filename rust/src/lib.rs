@@ -1,6 +1,8 @@
 //! frontier-kernels: verified numerical kernels for materials science.
 //! Method: the Rust std verification campaign applied to scientific compute.
 
+pub mod cubic;
+
 /// Bare pairwise Coulomb sum in normalized units, with one 3D position per charge.
 /// Finite inputs and distinct positions are required. No periodic correction is applied.
 ///
@@ -8,7 +10,7 @@
 /// Panics for mismatched shapes, non-finite inputs, or coincident positions.
 pub fn pairwise_energy(charges: &[f64], coords: &[f64]) -> f64 {
     assert!(
-        coords.len() % 3 == 0 && coords.len() / 3 == charges.len(),
+        charges.len().checked_mul(3) == Some(coords.len()),
         "expected one 3D position per charge"
     );
     assert!(

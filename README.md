@@ -16,9 +16,12 @@ Verified materials science: CoFFEE defect physics + Rust verified numerics + Lea
 Every claim a published, readback-verified receipt. LICENSE audits before absorbing external code. Merge-if-green only.
 ## Run the reference checks
 
-| Component | Command | Scope |
-| --- | --- | --- |
-| Python | `python -m unittest discover -s python -v` | Sign, scale, zero coefficient, and invalid physical constants in the schematic correction |
-| Rust | `cargo test --manifest-path rust/Cargo.toml --offline` | Three-dimensional pair distances, signed energies, pair counting, and invalid inputs in the bare pairwise sum |
+| Component | Command |
+| --- | --- |
+| Python reference tests | `python -m unittest discover -s python -v` |
+| Rust kernel tests | `cargo test --manifest-path rust/Cargo.toml --offline` |
+| Reproduce the diamond model table | `python python/diamond.py` |
+| Build the Ewald example | `cargo build --manifest-path rust/Cargo.toml --example gaussian_lattice --offline` |
+| Compare both implementations | `python python/check_rust.py rust/target/debug/examples/gaussian_lattice` |
 
-The [workflow runs](https://github.com/szl-holdings/frontier-unification/actions/workflows/reference-kernels.yml) record these two checks. Periodic Ewald summation, Lean proofs, and reproduction of a published CoFFEE result are open milestones.
+The cubic bulk Gaussian model reproduces the three published CoFFEE diamond periodic model energies to their tabulated precision. The independent Rust Ewald implementation evaluates the isolated-minus-periodic lattice term. The [model assumptions, reference values and reproduction scope](docs/diamond.md) specify which results can be compared. The [CI workflow](.github/workflows/reference-kernels.yml) runs both test suites and the numerical comparison. DFT potential alignment, total defect formation energy and a Lean proof remain open.
