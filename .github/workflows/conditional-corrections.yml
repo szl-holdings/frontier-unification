@@ -15,17 +15,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
-        with:
-          lake-package-directory: lean
-          auto-config: "false"
-          use-mathlib-cache: "false"
-          use-github-cache: "false"
-          build: "false"
-          test: "false"
-          lint: "false"
+      - name: Install the checked Elan release used by SZL's Lean CI
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  elan.tar.gz" | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check the conditional correction proofs
         working-directory: lean
         run: |
-          lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Ring
+          lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Tactic.Ring
           lake build --wfail

@@ -1,5 +1,9 @@
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
+
+public section
 
 /-!
 # Conditional finite-size correction identities
@@ -65,5 +69,12 @@ theorem methods_agree_when_inputs_agree
       kumagaiObaCorrection pointImage charge siteOffset := by
   unfold fnvCorrection kumagaiObaCorrection
   rw [hImage, hOffset]
+
+/-- A shift of the measured planar offset changes only the charge-weighted alignment. -/
+theorem fnv_offset_shift (isolated periodic charge planarOffset shift : ℝ) :
+    fnvCorrection isolated periodic charge (planarOffset + shift) =
+      fnvCorrection isolated periodic charge planarOffset - charge * shift := by
+  unfold fnvCorrection
+  ring
 
 end Frontier.Materials
