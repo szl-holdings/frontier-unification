@@ -5,6 +5,8 @@ The SZL estate unification program: Python + Lean4/mathlib + Rust + CoFFEE (mate
 ## Mission
 Verified materials science: CoFFEE defect physics + Rust verified numerics + Lean formal guarantees, under the estate receipt doctrine (append-only ledger, publish-then-readback, no manufactured green).
 
+SZL's COFFEE DSL in szl-verified-frontier (Composition Of Fluids, Films, Elements and Environments) is unrelated to qtm-iisc/CoFFEE; no endorsement by the Indian Institute of Science or the CoFFEE authors is implied.
+
 ## Tracks
 1. lean/ - formalize correction-scheme statements against mathlib
 2. rust/ - verified numerical kernels (std-verification campaign method, arxiv 2606.17374)
@@ -13,7 +15,7 @@ Verified materials science: CoFFEE defect physics + Rust verified numerics + Lea
 5. PROGRAM.json - the master handoff summary
 
 ## Doctrine
-Every claim a published, readback-verified receipt. LICENSE audits before absorbing external code. Merge-if-green only.
+Every claim a published, readback-verified receipt. LICENSE audits before absorbing external code. Merge-if-green only. Attribution for extracted observations from the IISc CoFFEE diamond example is in [NOTICE](NOTICE).
 ## Reproduce the current results
 
 Run these commands from the repository root with Python 3.10 or later, Cargo and the Lean toolchain pinned in `lean/lean-toolchain`. Building the Lean package for the first time requires its pinned dependencies.
