@@ -1,0 +1,86 @@
+Third-party notices for frontier-unification
+============================================
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The following notice applies to material derived from an upstream BSD-3-Clause
+package. It does not modify this repository's license.
+
+--------------------------------------------------------------------------
+qtm-iisc/CoFFEE (BSD-3-Clause)
+--------------------------------------------------------------------------
+
+Upstream: https://github.com/qtm-iisc/CoFFEE
+Pinned commit: ba992b45ecda6b7d0d8872085eab8c6902f136d8
+LICENSE at that commit:
+https://github.com/qtm-iisc/CoFFEE/blob/ba992b45ecda6b7d0d8872085eab8c6902f136d8/LICENSE
+
+The following license text is copied verbatim from that file:
+
+BSD 3-Clause License
+
+Copyright (c) 2017 Indian Institute of Science, Bangalore
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Inventory of material taken from that commit (not the source tree)
+-----------------------------------------------------------------
+
+This repository does not vendor CoFFEE source files, plotting scripts
+(plot_DVq0.py, plot_DV0p.py, plot_fit.py), or the full potential-profile
+arrays. python/diamond.py and the Rust kernels are original
+reimplementations of published equations.
+
+python/diamond_postprocess_sources.json redistributes the following
+extracted scalars, constants, SHA-256 digests, and commit-pinned URLs.
+
+Fitting inputs and constants:
+- fit_energies_eV: 1.07438, 1.2549, 1.38
+- lattice_bohr: 6.6486
+- angstrom_per_bohr: 0.52918
+- formation_without_correction_eV: 13.189
+- cells: 4, 5, 6
+
+Extracted origin_eV samples and SHA-256 of the five profile files under
+Examples/3D/Diamond/ at the pinned commit:
+- PA_q0/plavg_0_a1.plot (role neutral_q): origin_eV 0.50956218, sha256 5fb09faad7f06ceed8a2442475f17f6adaaf2407b770bb1d4a9f2081dcc80133, sample_count 135
+- PA_q0/plavg_q_a1.plot (role charged): origin_eV 0.34838586, sha256 e7c885284e71a2e79d7075b93be4bda12524349f08a7b257d4802ff944aa1304, sample_count 135
+- PA_0p/plavg_0_a1.plot (role neutral_p): origin_eV 0.50956218, sha256 5fb09faad7f06ceed8a2442475f17f6adaaf2407b770bb1d4a9f2081dcc80133, sample_count 135
+- PA_0p/plavg_p_a1.plot (role pristine): origin_eV 0.56155204, sha256 f6492e48e78a4e15b9570af6186b0213d1aee76079b2373c0b04e089578d8f24, sample_count 135
+- Model_Scaling/4x4x4/Plot/plavg_a1.plot (role model): origin_eV 0.16427246, sha256 493784f44ce6b2132591b4fccb3186797e3c049b359f04b5f0bab68d3f976f91, sample_count 55
+
+SHA-256 digests and commit-pinned URLs are also recorded for these
+upstream files, whose bodies are not in this repository:
+- PA_q0/plot_DVq0.py  sha256 21cb8a1f73edbe447d34ece7c2d1eb3f94686e1699f30a4d9182656405d9137f
+- PA_0p/plot_DV0p.py  sha256 f3b6ace7ab90c9935b93998e25bf19c172605859ebdee0bbf2c6de2882f64e64
+- Model_Scaling/plot_fit.py  sha256 1048e9e64c2529a0ca6d3f071053796e7c02ed4763f5e1119f7a93765c9a9e53
+- README  sha256 4fdef7f739a40148b6e1746007d6ae0f10912dc52824d306695b1fb10e428561
+- Model_Scaling/README  sha256 0b2d6dc62a295637cb52700b14054fee5ebd5d7e1444092812a09ed58bbf0a75
+- PA_q0/README  sha256 778af7d884ab760c713e544bbe2f74e81ed3c40e37d64599d7bab0f93520da21
+- PA_0p/README  sha256 71763be2b01a14545d63eb0882f46cdc7b6a2ded26542bf8546938bb9666b098
+
+No endorsement by the Indian Institute of Science, Bangalore, or by
+the CoFFEE authors is implied.
