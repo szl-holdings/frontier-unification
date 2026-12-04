@@ -4,7 +4,7 @@ Status: PROPOSE-ONLY research card. This file is a study proposal, not an approv
 
 ## Repository under study (measured 2026-12-01)
 
-frontier-unification: the estate unification program, Python + Lean4/mathlib + Rust + CoFFEE materials science, one vertical. Tracks: lean/ formalization of correction-scheme statements against mathlib; rust/ verified numerical kernels (std-verification campaign method); python/ harness + eval + reproduction pipeline; docs/SPEC.md; PROGRAM.json. docs/ held seven technical spec files (SPEC, aeneas-octants, bundle-member-proof, cubic-octants, diamond, diamond-postprocessing, replay-bundles) and zero study-like files of any name at qualification time (fresh raw docs listing 2026-12-01).
+frontier-unification: the estate unification program, Python + Lean4/mathlib + Rust + CoFFEE materials science, one vertical. Tracks: lean/ formalization of correction-scheme statements against mathlib; rust/ numerical kernels (std-verification campaign method); python/ harness + eval + reproduction pipeline; docs/SPEC.md; PROGRAM.json. docs/ held seven technical spec files (SPEC, aeneas-octants, bundle-member-proof, cubic-octants, diamond, diamond-postprocessing, replay-bundles) and zero study-like files of any name at qualification time (fresh raw docs listing 2026-12-01).
 
 ## Domain leaders (formal verification / proof-certificate publishing)
 
