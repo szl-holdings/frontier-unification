@@ -2,6 +2,10 @@
 
 The SZL estate unification program: Python + Lean4/mathlib + Rust + CoFFEE (materials), one vertical, push the frontier.
 
+## Scope and data boundary
+
+The repository covers verified materials science with CoFFEE defect physics, Rust verified numerics, and Lean formal guarantees. The excerpt does not establish that the repository is not a clinical tool or synthetic-only; patient-data and PHI handling are also UNKNOWN.
+
 ## Mission
 Verified materials science: CoFFEE defect physics + Rust verified numerics + Lean formal guarantees, under the estate receipt doctrine (append-only ledger, publish-then-readback, no manufactured green).
 
@@ -39,3 +43,13 @@ Using the authors’ published potential samples and their negligible charged-al
 Six Lean theorems check identities for the FNV and Kumagai–Oba correction formulas under their stated hypotheses in exact real arithmetic. A separate finite check compares the eight observed outputs of the compiled Rust octant helper to the Lean product rule. A source-level Charon/Aeneas translation proves the helper returns the expected signed 32-bit weight on every input. Error bounds for the full floating-point Ewald sum remain open. [Source-level proof and reproduction](docs/aeneas-octants.md) [Conditional theorems](lean/README.md) · [Compiled octant check](docs/cubic-octants.md)
 
 The evidence verifier checks file membership, byte counts and SHA-256 values in a private snapshot against the supplied manifest. Its documentation specifies the manifest format and exit codes. [Bundle verification](docs/replay-bundles.md) · [Reference CI](.github/workflows/reference-kernels.yml) · [Lean and octant CI](.github/workflows/conditional-corrections.yml)
+
+
+
+## What this is NOT
+
+- SZL's COFFEE DSL is unrelated to qtm-iisc/CoFFEE; no endorsement by the Indian Institute of Science or the CoFFEE authors is implied.
+- Error bounds for the full floating-point Ewald sum remain open.
+- A fresh density-functional calculation of the defect and its potentials remains open.
+- An independent assessment of spatial sensitivity remains open.
+- External code requires LICENSE audits before absorption, and merges are green-only.

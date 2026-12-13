@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "frontier-unification"
+abstract: "SZL estate frontier-unification workstream (szl-holdings)"
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/frontier-unification"
+license: Apache-2.0
